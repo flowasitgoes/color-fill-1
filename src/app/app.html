@@ -1,0 +1,46 @@
+<div class="container">
+  <header class="header">
+    <h1>{{ title() }}</h1>
+    <p class="subtitle">使用正三角形和正方形组合创建图形</p>
+  </header>
+
+  <div class="control-panel">
+    <div class="input-group">
+      <label for="pattern-count">生成数量：</label>
+      <input 
+        type="number" 
+        id="pattern-count" 
+        [(ngModel)]="patternCount"
+        min="1"
+        max="100"
+        class="input-number"
+      />
+    </div>
+    
+    <button 
+      class="btn-generate" 
+      (click)="generatePatterns()"
+    >
+      生成图形
+    </button>
+  </div>
+
+  <div class="patterns-container" *ngIf="patterns.length > 0">
+    <div 
+      class="pattern-grid"
+      [style.grid-template-columns]="'repeat(' + getGridColumns() + ', 1fr)'"
+    >
+      <div 
+        *ngFor="let pattern of patterns; let i = index" 
+        class="pattern-item"
+      >
+        <div class="pattern-number">{{ i + 1 }}</div>
+        <app-shape-renderer [pattern]="pattern"></app-shape-renderer>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="patterns.length === 0">
+    <p>请输入数量并点击"生成图形"按钮开始</p>
+  </div>
+</div>

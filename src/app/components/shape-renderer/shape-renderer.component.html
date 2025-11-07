@@ -1,0 +1,23 @@
+<svg class="pattern-canvas" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <g *ngFor="let shape of pattern.shapes">
+    <!-- 正方形 -->
+    <rect 
+      *ngIf="shape.type === ShapeType.SQUARE"
+      [attr.width]="shape.size"
+      [attr.height]="shape.size"
+      [attr.x]="-shape.size/2"
+      [attr.y]="-shape.size/2"
+      [attr.transform]="getTransform(shape)"
+      class="shape"
+    />
+    
+    <!-- 正三角形 -->
+    <path 
+      *ngIf="shape.type === ShapeType.TRIANGLE"
+      [attr.d]="getTrianglePath(shape)"
+      [attr.transform]="getTransform(shape)"
+      class="shape"
+    />
+  </g>
+</svg>
+
